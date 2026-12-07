@@ -319,6 +319,12 @@ article h3 {
   margin: 0 0 0.5rem;
 }
 
+.zertifikate {
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
 /* ===== Kontakt ===== */
 address {
   font-style: normal;
