@@ -269,6 +269,83 @@ main > section {
   font-size: 1.1rem;
   color: var(--primary);
 }
+
+/* ===== Projekte (GitHub + D3) ===== */
+.diagramm {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.diagramm figcaption {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.diagramm svg {
+  display: block;
+  max-width: 100%;
+}
+
+.diagramm-balken {
+  fill: var(--primary);
+  transition: fill 0.2s;
+}
+
+.diagramm-balken:hover {
+  fill: var(--primary-dark);
+}
+
+.diagramm-label {
+  fill: var(--text);
+  font-size: 14px;
+}
+
+.diagramm-wert {
+  fill: var(--text-muted);
+  font-size: 14px;
+}
+
+.projekte-leiste {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.projekte-leiste p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.projekte-leiste .button {
+  padding: 0.4rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.projekte-leiste .button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.repo-karte h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.repo-meta {
+  margin-bottom: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 /* ===== Werdegang (Timeline) ===== */
 .timeline {
   list-style: none;
