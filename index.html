@@ -16,7 +16,9 @@
   <link rel="icon" href="Images/Favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="Images/Favicon.png">
   <link rel="stylesheet" href="CSS.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7" defer></script>
   <script src="javascript.js" defer></script>
+  <script src="github.js" defer></script>
 </head>
 <body>
   <!-- Sprunglink für Tastatur- und Screenreader-Nutzer -->
@@ -32,6 +34,7 @@
       <ul id="hauptmenue">
         <li><a href="#ueber-mich">Über mich</a></li>
         <li><a href="#schwerpunkte">Schwerpunkte</a></li>
+        <li><a href="#projekte">Projekte</a></li>
         <li><a href="#werdegang">Werdegang</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
@@ -113,6 +116,28 @@
       </div>
     </section>
 
+    <!-- ===== Projekte (live von GitHub) ===== -->
+    <section id="projekte" aria-labelledby="projekte-titel">
+      <h2 id="projekte-titel">Projekte</h2>
+      <p>Diese Übersicht wird live über die GitHub-API geladen und eine Stunde zwischengespeichert.</p>
+
+      <figure class="diagramm">
+        <figcaption>Sprachen in meinen GitHub-Repositories</figcaption>
+        <div id="sprachen-diagramm"></div>
+      </figure>
+
+      <div class="projekte-leiste">
+        <p id="projekte-status" aria-live="polite">Lade Projekte …</p>
+        <button id="projekte-aktualisieren" class="button button-sekundaer" type="button">Aktualisieren</button>
+      </div>
+
+      <div id="repo-liste" class="karten"></div>
+
+      <noscript>
+        <p>Aktiviere JavaScript, um die Projekte zu sehen, oder besuche <a href="https://github.com/noellars">mein GitHub-Profil</a>.</p>
+      </noscript>
+    </section>
+    
     <!-- ===== Werdegang ===== -->
     <section id="werdegang" aria-labelledby="werdegang-titel">
       <h2 id="werdegang-titel">Werdegang</h2>
