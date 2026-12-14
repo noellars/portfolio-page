@@ -231,7 +231,7 @@
       minute: "2-digit",
     });
     status.textContent =
-      `${daten.repos.length} Repositories · Stand ${uhrzeit} Uhr` +
+      `${daten.repos.length} ${daten.repos.length === 1 ? "Repository" : "Repositories"} · Stand ${uhrzeit} Uhr` +
       (ausCache ? " (aus dem Cache)" : "");
   }
 
@@ -278,4 +278,4 @@
   }
 
   start();
-})();
+})()
