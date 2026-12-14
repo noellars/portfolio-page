@@ -11,6 +11,28 @@
   --radius: 8px;
   --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   --max-w: 960px;
+  --on-primary: #ffffff;
+  --header-bg: rgba(248, 250, 252, 0.9);
+}
+
+/* ===== Dark Mode: gleiche Variablen, dunkle Werte ===== */
+:root[data-theme="dark"] {
+  --primary: #60a5fa;
+  --primary-dark: #93c5fd;
+  --primary-light: #1e3a5f;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --on-primary: #0f172a;
+  --header-bg: rgba(15, 23, 42, 0.9);
+  color-scheme: dark;
+}
+
+body {
+  transition: background-color 0.3s, color 0.3s;
 }
 
 *,
