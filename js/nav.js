@@ -1,47 +1,77 @@
-// ===== Aktuelles Jahr im Footer =====
-const jahr = document.getElementById("jahr");
-if (jahr) {
-  jahr.textContent = new Date().getFullYear();
-}
+// ===== Navigation & allgemeine Seitenfunktionen =====
+// - aktuelles Jahr im Footer
+// - mobiles Menü öffnen und schliessen (inkl. Escape-Taste)
+// - aktiven Menüpunkt beim Scrollen hervorheben
 
-// ===== Mobiles Menü öffnen/schliessen =====
-const toggle = document.querySelector(".nav-toggle");
-const menu = document.getElementById("hauptmenue");
+(() => {
+  // ---------- Jahr im Footer ----------
 
-if (toggle && menu) {
-  toggle.addEventListener("click", () => {
-    const offen = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!offen));
-    menu.classList.toggle("offen");
-  });
+  function setzeJahr() {
+    const jahr = document.getElementById("jahr");
+    if (jahr) jahr.textContent = new Date().getFullYear();
+  }
 
-  // Menü schliessen, wenn ein Link angeklickt wird
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menu.classList.remove("offen");
-      toggle.setAttribute("aria-expanded", "false");
+  // ---------- Mobiles Menü ----------
+
+  function initMobilesMenue() {
+    const toggle = document.querySelector(".nav-toggle");
+    const menue = document.getElementById("hauptmenue");
+    if (!toggle || !menue) return;
+
+    function setzeOffen(offen) {
+      menue.classList.toggle("offen", offen);
+      toggle.setAttribute("aria-expanded", String(offen));
+    }
+
+    // Button öffnet bzw. schliesst das Menü
+    toggle.addEventListener("click", () => {
+      const istOffen = toggle.getAttribute("aria-expanded") === "true";
+      setzeOffen(!istOffen);
     });
-  });
-}
 
-// ===== Aktiven Menüpunkt beim Scrollen hervorheben =====
-const navLinks = document.querySelectorAll("#hauptmenue a");
-const sections = document.querySelectorAll("main section[id]");
+    // Klick auf einen Menüpunkt schliesst das Menü
+    menue.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setzeOffen(false));
+    });
 
-const beobachter = new IntersectionObserver(
-  (eintraege) => {
-    eintraege.forEach((eintrag) => {
-      if (eintrag.isIntersecting) {
-        navLinks.forEach((link) => {
-          link.classList.toggle(
-            "aktiv",
-            link.getAttribute("href") === "#" + eintrag.target.id
-          );
-        });
+    // Escape-Taste schliesst das Menü und setzt den Fokus zurück auf den Button
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menue.classList.contains("offen")) {
+        setzeOffen(false);
+        toggle.focus();
       }
     });
-  },
-  { rootMargin: "-40% 0px -55% 0px" }
-);
+  }
 
-sections.forEach((section) => beobachter.observe(section));
+  // ---------- Aktiver Menüpunkt beim Scrollen ----------
+
+  function initAktiverMenuepunkt() {
+    const links = document.querySelectorAll("#hauptmenue a");
+    const abschnitte = document.querySelectorAll("main section[id]");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+
+    const beobachter = new IntersectionObserver(
+      (eintraege) => {
+        eintraege.forEach((eintrag) => {
+          if (!eintrag.isIntersecting) return;
+          links.forEach((link) => {
+            link.classList.toggle(
+              "aktiv",
+              link.getAttribute("href") === `#${eintrag.target.id}`
+            );
+          });
+        });
+      },
+      // Abschnitt gilt als aktiv, wenn er im mittleren Bereich des Fensters ist
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+
+    abschnitte.forEach((abschnitt) => beobachter.observe(abschnitt));
+  }
+
+  // ---------- Start ----------
+
+  setzeJahr();
+  initMobilesMenue();
+  initAktiverMenuepunkt();
+})();
