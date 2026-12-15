@@ -31,10 +31,6 @@
   color-scheme: dark;
 }
 
-body {
-  transition: background-color 0.3s, color 0.3s;
-}
-
 *,
 *::before,
 *::after {
@@ -52,6 +48,7 @@ body {
   color: var(--text);
   background: var(--bg);
   margin: 0;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 main {
